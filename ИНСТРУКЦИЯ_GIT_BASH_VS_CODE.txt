@@ -1,0 +1,37 @@
+ПОЛНЫЙ ПОРЯДОК ЗАПУСКА ПРОЕКТА В VS CODE ЧЕРЕЗ GIT BASH
+
+1. Распакуйте архив task-manager-api-SQL-Git-Bash.zip.
+2. Откройте VS Code -> File -> Open Folder и выберите папку task-manager-api.
+3. В VS Code откройте Terminal -> New Terminal. В выпадающем меню терминала выберите Git Bash.
+4. Убедитесь, что терминал находится в корне папки проекта (рядом видны app, tests, requirements.txt).
+5. Введите команды по очереди:
+
+py -3.11 --version
+py -3.11 -m venv .venv
+source .venv/Scripts/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m compileall -q app tests scripts
+python -m pytest -q
+
+6. Если тесты завершились строкой «3 passed», запустите сервер:
+
+python -m uvicorn app.main:app --reload
+
+7. Откройте браузер:
+http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/api/health
+
+8. При первом запуске автоматически создаётся taskbox.db и три таблицы: users, tasks, auth_sessions.
+9. Чтобы посмотреть структуру уже созданной базы, откройте второе окно Git Bash в корне проекта, активируйте окружение и выполните:
+
+source .venv/Scripts/activate
+python scripts/check_db.py
+
+10. Остановить сервер: Ctrl+C.
+
+ВАЖНО:
+- Все команды выше вводятся в Git Bash, не в PowerShell.
+- Не удаляйте taskbox.db, если хотите сохранить пользователей, задачи и сессии.
+- Для проверки преподавателю откройте /docs и покажите регистрацию двух пользователей, вход, Bearer и Cookie, операции с задачами и отказ в доступе к чужой задаче.
+- SQL-схема для просмотра находится в database/schema.sql. Вручную запускать этот файл не требуется: таблицы создаёт SQLAlchemy ORM при первом старте.
